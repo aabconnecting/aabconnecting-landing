@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -404,6 +407,14 @@ section { padding:100px 60px; }
 .testi-footer { margin-top:16px; padding-top:14px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
 .testi-author { font-size:0.75rem; font-weight:700; color:var(--black); }
 .testi-src { font-size:0.62rem; color:var(--grey); }
+.testi-more { margin-top:28px; background:none; border:1px solid var(--accent); color:var(--accent); font-family:inherit; font-size:0.82rem; font-weight:700; padding:12px 26px; cursor:pointer; }
+.testi-more:hover { background:var(--accent); color:#fff; }
+.testi-card[hidden] { display:none; }
+.testi-cta { margin-top:36px; padding:22px 26px; background:#fff; border:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:16px 28px; flex-wrap:wrap; }
+.testi-cta p { font-size:0.9rem; color:var(--charcoal); word-break:keep-all; }
+.testi-cta a { font-size:0.84rem; font-weight:700; color:var(--accent); border:1px solid var(--accent); padding:11px 24px; text-decoration:none; }
+.testi-cta a:hover { background:var(--accent); color:#fff; }
+@media(max-width:640px) { .testi-tab { flex:1; padding:10px 6px; text-align:center; word-break:keep-all; } }
 
 /* CONTACT */
 #contact { background:#fff; }
@@ -752,10 +763,12 @@ footer { background:var(--hero-bg); color:#fff; padding:48px 60px; }
 </section>
 
 <section id="testimonials">
+  {% include direct-reviews.html lang="ko" %}
   <div class="reveal"><p class="sec-eyebrow">Reviews</p><h2 class="sec-title">실제 <span class="hl">고객 후기</span></h2></div>
   <div class="testi-source-tabs reveal d1">
     <div class="testi-tab active" onclick="switchTab('kmong',this)">크몽 (4.9점 · 95개)</div>
     <div class="testi-tab" onclick="switchTab('soomgo',this)">숨고 (5.0점 · 73개)</div>
+    {% if direct_n > 0 %}<div class="testi-tab" onclick="switchTab('direct',this)">직접 받은 후기 ({{ direct_n }}개)</div>{% endif %}
   </div>
   <div class="testi-panel active" id="panel-kmong">
     <div class="testi-card"><div class="testi-platform">● 크몽</div><div class="testi-stars">★★★★★</div><div class="testi-qmark">"</div><p class="testi-text">통역사님 덕분에 회의가 정말 원활하게 진행되었습니다. 전문 용어가 많은 자리였는데도 정확하고 자연스럽게 전달해 주셔서 소통에 전혀 어려움이 없었습니다.</p><div class="testi-footer"><span class="testi-author">헐앤*****</span><span class="testi-src">크몽 · 5.0</span></div></div>
@@ -773,6 +786,10 @@ footer { background:var(--hero-bg); color:#fff; padding:48px 60px; }
     <div class="testi-card"><div class="testi-platform">● 숨고</div><div class="testi-stars">★★★★★</div><div class="testi-qmark">"</div><p class="testi-text">갑작스러운 일정 변경과 어려운 상황에서도 프로페셔널하게 업무를 잘 마무리 해주셨습니다. 감수, 번역, PT 발표 모든것이 완벽했습니다. 너무 감사합니다.</p><div class="testi-footer"><span class="testi-author">김**</span><span class="testi-src">숨고 · 5.0</span></div></div>
     <div class="testi-card"><div class="testi-platform">● 숨고</div><div class="testi-stars">★★★★★</div><div class="testi-qmark">"</div><p class="testi-text">쉽지 않은 기술인데 적극적으로 이해하시기 위한 노력을 보여 주었고 실제 통역할 때 더욱 효과적으로 통역을 잘 하신 것 같습니다. 훌륭한 전문 통역사로 생각합니다.</p><div class="testi-footer"><span class="testi-author">곽**</span><span class="testi-src">숨고 · 5.0</span></div></div>
   </div>
+  {% if direct_n > 0 %}<div class="testi-panel" id="panel-direct">{{ direct_cards }}
+    {% if direct_n > 9 %}<div style="grid-column:1/-1;"><button class="testi-more" type="button" onclick="document.querySelectorAll('#panel-direct .testi-card[hidden]').forEach(c=>c.hidden=false);this.parentElement.remove()">후기 더 보기</button></div>{% endif %}
+  </div>{% endif %}
+  <div class="testi-cta reveal"><p>커넥팅 통역과 함께 일하셨나요? 경험을 들려주세요.</p><a href="/review/">후기 남기기</a></div>
 </section>
 
 <section id="contact">
@@ -817,6 +834,7 @@ footer { background:var(--hero-bg); color:#fff; padding:48px 60px; }
       <a href="/k-beauty-live-host/">K-뷰티 라이브</a>
       <a href="https://kmong.com/gig/140985" target="_blank">크몽 프로필</a>
       <a href="https://soomgo.com/profile/users/351644" target="_blank">숨고 프로필</a>
+      <a href="/review/">후기 남기기</a>
       <a href="#contact">문의하기</a>
     </div>
   </div>

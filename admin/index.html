@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>홈페이지 관리 | 커넥팅 통역</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: https://raw.githubusercontent.com; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/site.css?v=1">
+<link rel="stylesheet" href="admin.css?v=1">
+</head>
+<body>
+<nav class="nav" aria-label="관리 메뉴">
+  <a class="nav-brand" href="/admin/"><b>홈페이지 관리</b><span>All About Connecting</span></a>
+  <ul class="nav-links tabs">
+    <li><button type="button" data-tab="blog">블로그</button></li>
+    <li><button type="button" data-tab="review">후기</button></li>
+    <li><button type="button" data-tab="link">연결</button></li>
+  </ul>
+</nav>
+<main id="main">
+  <p id="toast" class="toast" role="status" hidden></p>
+
+  <!-- 연결 -->
+  <section class="pane narrow" data-pane="link" hidden>
+    <h1>처음 한 번만 연결해 주세요</h1>
+    <div id="linked" hidden>
+      <p class="box">이 기기는 홈페이지에 연결되어 있습니다. 블로그와 후기 메뉴에서 바로 올리실 수 있습니다.</p>
+      <p><button type="button" class="ghost" id="unlink">이 기기에서 연결 끊기</button></p>
+    </div>
+    <div id="notlinked">
+      <p class="sub">이 페이지에서 올린 글을 홈페이지에 반영하려면 GitHub 열쇠(token)가 필요합니다. 한 번 연결하면 이 기기에서는 다시 묻지 않습니다.</p>
+      <ol class="steps">
+        <li><a class="btn small" id="mk" target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new?name=aabconnecting-admin&description=Website+blog+and+reviews&target_name=aabconnecting&expires_in=365&contents=write">GitHub에서 열쇠 만들기</a>
+          <p class="hint">이름과 권한은 미리 채워져 있습니다.</p></li>
+        <li><b>Repository access</b>에서 <b>Only select repositories</b>를 누르고 <b>aabconnecting-landing</b> 하나만 고릅니다.</li>
+        <li><b>Permissions</b>에 <b>Contents: Read and write</b>가 있는지 보고, 맨 아래 <b>Generate token</b>을 누릅니다.</li>
+        <li>화면에 나온 <b>github_pat_</b>로 시작하는 글자를 복사해 아래에 붙여 넣습니다.</li>
+      </ol>
+      <div class="fld"><label for="tok">GitHub 열쇠</label>
+        <input class="inp" id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_...">
+        <p class="hint">이 브라우저에만 저장됩니다. 다른 사람에게 보내거나 채팅창에 붙여 넣지 마세요. 함께 쓰는 컴퓨터에서는 연결하지 마세요.</p>
+        <p class="err" id="tokerr" role="alert"></p></div>
+      <button type="button" class="btn" id="linkbtn">연결하기</button>
+    </div>
+  </section>
+
+  <!-- 블로그 -->
+  <section class="pane" data-pane="blog" hidden>
+    <div id="bloglist">
+      <div class="top"><h1>영문 블로그</h1><button type="button" class="btn small" id="newpost">새 글 쓰기</button></div>
+      <p class="box" id="draftbox" hidden>쓰다 만 글이 있습니다. <button type="button" class="textbtn" id="resume">이어서 쓰기</button></p>
+      <ul class="rows" id="postrows"></ul>
+    </div>
+    <div id="editor" hidden>
+      <div class="top"><h1 id="edtitle">새 글</h1><button type="button" class="ghost" id="back">목록으로</button></div>
+      <div class="ed">
+        <div class="ed-form">
+          <div class="fld"><label for="p-title">제목 <span class="opt">영문</span></label><input class="inp" id="p-title" maxlength="140" lang="en"></div>
+          <div class="fld"><label for="p-desc">요약 <span class="opt">영문 한두 문장</span></label><textarea class="inp short" id="p-desc" maxlength="300" lang="en"></textarea>
+            <p class="hint"><span id="desccnt">0</span>자. 글 목록과 검색 결과에 보입니다. 160자 안쪽이 좋습니다.</p></div>
+          <div class="two">
+            <div class="fld"><label for="p-topic">분류</label><input class="inp" id="p-topic" list="topics" maxlength="40" lang="en"><datalist id="topics"></datalist></div>
+            <div class="fld"><label for="p-date">날짜</label><input class="inp" id="p-date" type="date"></div>
+          </div>
+          <div class="fld"><label for="p-slug">글 주소</label><div class="slug"><span>/en/blog/</span><input class="inp" id="p-slug" maxlength="80" lang="en" spellcheck="false"></div>
+            <p class="hint" id="slughint">제목을 쓰면 자동으로 만들어집니다.</p></div>
+          <div class="fld"><span class="lab">대표 사진 <span class="opt">없어도 됩니다</span></span>
+            <div class="coverrow"><img id="coverimg" alt="" hidden><label class="ghost file">사진 고르기<input type="file" accept="image/*" id="coverfile"></label><button type="button" class="textbtn" id="coverdel" hidden>빼기</button></div></div>
+          <div class="fld"><label for="p-body">본문</label>
+            <div class="tools" role="toolbar" aria-label="본문 꾸미기">
+              <button type="button" data-md="h2">소제목</button><button type="button" data-md="b">굵게</button><button type="button" data-md="ul">목록</button><button type="button" data-md="ol">번호 목록</button><button type="button" data-md="q">강조 상자</button><button type="button" data-md="a">링크</button><label class="file">사진<input type="file" accept="image/*" id="bodyfile"></label>
+            </div>
+            <textarea class="inp body" id="p-body" lang="en"></textarea>
+            <p class="hint">Word나 채팅창에서 복사해 붙여 넣으면 소제목, 굵은 글씨, 목록이 그대로 들어옵니다. 쓰는 동안 이 브라우저에 자동 저장됩니다.</p></div>
+        </div>
+        <div class="ed-prev"><p class="lab">미리보기</p>
+          <div class="prevbox" lang="en"><h1 id="v-title"></h1><p class="v-desc" id="v-desc"></p><img id="v-cover" alt="" hidden><div class="prose" id="v-body"></div></div></div>
+      </div>
+      <p class="err" id="perr" role="alert"></p>
+      <div class="acts"><button type="button" class="btn" id="publish">홈페이지에 올리기</button></div>
+    </div>
+  </section>
+
+  <!-- 후기 -->
+  <section class="pane narrow" data-pane="review" hidden>
+    <h1 id="rvh">후기 올리기</h1>
+    <p class="sub" id="rvsub">메일이나 카톡으로 받은 후기도 여기서 올릴 수 있습니다. 받은 글을 그대로 옮기고, 게시 허락을 받은 후기만 올려 주세요.</p>
+    <div class="fld"><label for="r-text">후기</label><textarea class="inp" id="r-text" maxlength="1500"></textarea></div>
+    <div class="two">
+      <div class="fld"><label for="r-lang">후기 언어</label><select class="inp" id="r-lang"><option value="ko">한국어</option><option value="en">영어</option></select></div>
+      <div class="fld"><label for="r-rating">별점</label><select class="inp" id="r-rating"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div>
+    </div>
+    <div class="two">
+      <div class="fld"><label for="r-name">표시할 이름</label><input class="inp" id="r-name" maxlength="40"></div>
+      <div class="fld"><label for="r-role">회사·직함 <span class="opt">선택</span></label><input class="inp" id="r-role" maxlength="60"></div>
+    </div>
+    <div class="two">
+      <div class="fld"><label for="r-service">서비스 <span class="opt">선택</span></label><input class="inp" id="r-service" maxlength="60"></div>
+      <div class="fld"><label for="r-date">날짜</label><input class="inp" id="r-date" type="date"></div>
+    </div>
+    <div class="fld"><label for="r-tr"><span id="trlab">영문 번역</span> <span class="opt">선택</span></label><textarea class="inp short" id="r-tr" maxlength="1500"></textarea><p class="hint" id="trhint"></p></div>
+    <div class="fld" id="byenbox"><label for="r-by">영문 표시 이름 <span class="opt">선택</span></label><input class="inp" id="r-by" maxlength="90" lang="en" placeholder="Mr. Kim, Head of Overseas Business, IT company"><p class="hint">영문 홈페이지에 이름과 직함 대신 보입니다.</p></div>
+    <p class="err" id="rerr" role="alert"></p>
+    <button type="button" class="btn" id="rpub">홈페이지에 올리기</button>
+
+    <h2>올라가 있는 후기</h2>
+    <ul class="rows" id="rvrows"></ul>
+
+    <h2>고객에게 보낼 링크</h2>
+    <ul class="rows">
+      <li><div><b>국문</b><span>aabconnecting.com/review</span></div><button type="button" class="ghost" data-copy="https://aabconnecting.com/review">복사</button></li>
+      <li><div><b>영문</b><span>aabconnecting.com/en/review</span></div><button type="button" class="ghost" data-copy="https://aabconnecting.com/en/review">복사</button></li>
+    </ul>
+  </section>
+</main>
+<dialog id="dlg"><p id="dlgmsg"></p><div><button type="button" class="ghost" id="dlgno">취소</button><button type="button" class="btn small" id="dlgyes"></button></div></dialog>
+<script src="marked.umd.js?v=1"></script>
+<script src="admin.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+---
+layout: null
+---
+{%- assign t = page.t -%}
+<!DOCTYPE html>
+<html lang="{{ page.lang }}">
+<head>
+{% include head-common.html %}
+<title>{{ page.title }}</title>
+<meta name="description" content="{{ page.description }}">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ t.brand }}">
+<meta property="og:title" content="{{ page.title }}">
+<meta property="og:description" content="{{ page.description }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ page.og_image }}">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<nav class="nav" aria-label="{{ t.brand }}">
+  <a class="nav-brand" href="{{ t.home }}"><b>{{ t.brand }}</b><span>{{ t.brand2 }}</span></a>
+  <ul class="nav-links"><li><a href="{{ t.other_url }}" lang="{{ t.other_lang }}">{{ t.other }}</a></li></ul>
+</nav>
+<main id="main">
+<header class="band"><div class="band-in" style="max-width:640px">
+  <h1>{{ t.h1 }}</h1>
+  <p class="lead">{{ t.lead }}</p>
+</div></header>
+<div class="rv">
+  <form id="rv" action="https://formspree.io/f/mnjlrydn" method="POST" novalidate data-lang="{{ page.lang }}">
+    <fieldset class="fld" id="f-rating">
+      <legend>{{ t.rating }}</legend>
+      <div class="stars">{% for n in (1..5) %}<label><input type="radio" name="rating" value="{{ n }}" aria-label="{{ t.stars | replace: 'N', n }}"><span aria-hidden="true">★</span></label>{% endfor %}</div>
+      <p class="err" role="alert"></p>
+    </fieldset>
+    <fieldset class="fld" id="f-service">
+      <legend>{{ t.service }}</legend>
+      <div class="pick">{% for s in t.services %}<label><input type="radio" name="service" value="{{ s | escape }}">{{ s | escape }}</label>{% endfor %}</div>
+      <p class="err" role="alert"></p>
+    </fieldset>
+    <div class="fld" id="f-text">
+      <label for="text">{{ t.text }}</label>
+      <textarea class="inp" id="text" name="text" maxlength="1000" placeholder="{{ t.text_ph }}" aria-describedby="cnt"></textarea>
+      <p class="hint count" id="cnt">0 / 1,000</p>
+      <p class="err" role="alert"></p>
+    </div>
+    <div class="fld" id="f-name">
+      <label for="name">{{ t.name }}</label>
+      <input class="inp" id="name" name="name" maxlength="40" autocomplete="off" placeholder="{{ t.name_ph }}">
+      <p class="hint">{{ t.name_hint }}</p>
+      <p class="err" role="alert"></p>
+    </div>
+    <div class="fld">
+      <label for="role">{{ t.role }}<span class="opt">{{ t.optional }}</span></label>
+      <input class="inp" id="role" name="role" maxlength="60" autocomplete="off" placeholder="{{ t.role_ph }}">
+      <p class="hint">{{ t.role_hint }}</p>
+    </div>
+    <div class="fld">
+      <label for="contact">{{ t.contact }}<span class="opt">{{ t.optional }}</span></label>
+      <input class="inp" id="contact" name="contact" maxlength="80">
+      <p class="hint">{{ t.contact_hint }}</p>
+    </div>
+    <div class="fld" id="f-agree">
+      <label class="agree"><input type="checkbox" name="agree" value="1"><span>{{ t.agree }}</span></label>
+      <p class="err" role="alert"></p>
+    </div>
+    <div class="hp" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+    <div>
+      <button class="btn" type="submit">{{ t.send }}</button>
+      <p class="err" id="senderr" role="alert"></p>
+    </div>
+  </form>
+  <div class="done" id="done" tabindex="-1" hidden>
+    <h2>{{ t.done }}</h2>
+    <p>{{ t.done_body }}</p>
+    <a class="btn" href="{{ t.home }}">{{ t.done_link }}</a>
+  </div>
+</div>
+</main>
+<footer class="foot"><div class="foot-in">
+  <div class="foot-copy">{{ t.copy }}</div>
+  <div class="foot-links"><a href="{{ t.home }}">{{ t.home_label }}</a></div>
+</div></footer>
+<script>window.RV={{ t.js | jsonify }};</script>
+<script src="/assets/review.js?v=1"></script>
+{% include analytics.html %}
+</body>
+</html>
