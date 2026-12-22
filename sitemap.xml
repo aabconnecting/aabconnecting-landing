@@ -23,7 +23,7 @@ layout: null
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aabconnecting.com/"/>
   </url>
   {% if site.posts.size > 0 %}<url>
-    <loc>https://aabconnecting.com/en/blog/</loc>
+    <loc>https://aabconnecting.com/en/insights/</loc>
     <lastmod>{{ site.posts.first.date | date: "%Y-%m-%d" }}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
