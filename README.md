@@ -4,12 +4,12 @@ aabconnecting.com 홈페이지. GitHub Pages가 main 브랜치를 Jekyll로 빌�
 
 | 위치 | 내용 |
 | --- | --- |
-| `index.html`, `en/index.html` | 국문·영문 홈. 맨 위 `---` 두 줄은 후기·블로그를 자동으로 넣기 위한 것이라 지우면 안 됩니다. |
+| `index.html`, `en/index.html` | 국문·영문 홈. 후기 받기와 블로그는 영문에만 있습니다. `en/index.html` 맨 위 `---` 두 줄은 후기·블로그를 자동으로 넣기 위한 것이라 지우면 안 됩니다. |
 | `_posts/YYYY-MM-DD-slug.md` | 영문 블로그 글. 주소는 `/en/blog/slug/`. 첫 글이 올라가면 메뉴와 홈의 블로그 칸이 자동으로 나타납니다. |
-| `_reviews/YYYY-MM-DD-xxxx.md` | 직접 받은 후기. 하나라도 있으면 홈 후기 칸에 탭이 나타납니다. 이 저장소는 공개이므로 고객 연락처를 넣지 않습니다. |
-| `review/`, `en/review/` | 고객에게 보내는 후기 작성 페이지. 문의 폼과 같은 Formspree로 전송됩니다. |
+| `_reviews/YYYY-MM-DD-xxxx.md` | 직접 받은 후기. 하나라도 있으면 영문 홈 후기 칸에 탭이 나타납니다. 이 저장소는 공개이므로 고객 연락처를 넣지 않습니다. |
+| `en/review/` | 고객에게 보내는 후기 작성 페이지. 문의 폼과 같은 Formspree로 전송됩니다. |
 | `admin/` | 글·후기 관리 페이지. GitHub 열쇠를 넣은 브라우저에서만 올릴 수 있습니다. |
 | `assets/blog/` | 블로그 사진 |
 
 블로그 글 머리말: `title`, `description`, `topic`, `image`(선택), `updated`(선택).
-후기 머리말: `date`, `rating`, `lang`(ko·en), `name`, `role`, `service`, `text`, `text_en` 또는 `text_ko`(번역, 선택), `by_en`(영문 홈에 보일 이름·직함, 선택).
+후기 머리말: `date`, `rating`, `name`, `role`, `service`, `text`.

@@ -2,7 +2,7 @@
    메일에는 '게시링크'가 함께 들어가고, 누르면 관리 페이지에 후기가 채워진 채로 열립니다.
    연락처는 공개 내용이 아니므로 게시링크에 넣지 않습니다. */
 (function () {
-  var f = document.getElementById('rv'), M = window.RV, lang = f.dataset.lang;
+  var f = document.getElementById('rv'), M = window.RV;
   var $ = function (id) { return document.getElementById(id); };
   var val = function (n) { var e = f.elements[n]; return (e && e.value || '').trim(); };
 
@@ -47,7 +47,7 @@
     var btn = f.querySelector('button[type=submit]');
     btn.disabled = true; btn.textContent = M.sending; $('senderr').textContent = '';
     var d = new Date(), day = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
-    var pub = { date: day, rating: +val('rating'), lang: lang, name: val('name'), role: val('role'), service: val('service'), text: val('text') };
+    var pub = { date: day, rating: +val('rating'), name: val('name'), role: val('role'), service: val('service'), text: val('text') };
     var fd = new FormData();
     fd.append('_subject', '[홈페이지 후기] ' + pub.name + ' 님, 별점 ' + pub.rating + '점');
     fd.append('별점', pub.rating + '점');

@@ -21,7 +21,6 @@ layout: null
 <body>
 <nav class="nav" aria-label="{{ t.brand }}">
   <a class="nav-brand" href="{{ t.home }}"><b>{{ t.brand }}</b><span>{{ t.brand2 }}</span></a>
-  <ul class="nav-links"><li><a href="{{ t.other_url }}" lang="{{ t.other_lang }}">{{ t.other }}</a></li></ul>
 </nav>
 <main id="main">
 <header class="band"><div class="band-in" style="max-width:640px">
@@ -29,7 +28,7 @@ layout: null
   <p class="lead">{{ t.lead }}</p>
 </div></header>
 <div class="rv">
-  <form id="rv" action="https://formspree.io/f/mnjlrydn" method="POST" novalidate data-lang="{{ page.lang }}">
+  <form id="rv" action="https://formspree.io/f/mnjlrydn" method="POST" novalidate>
     <fieldset class="fld" id="f-rating">
       <legend>{{ t.rating }}</legend>
       <div class="stars">{% for n in (1..5) %}<label><input type="radio" name="rating" value="{{ n }}" aria-label="{{ t.stars | replace: 'N', n }}"><span aria-hidden="true">★</span></label>{% endfor %}</div>
@@ -84,7 +83,7 @@ layout: null
   <div class="foot-links"><a href="{{ t.home }}">{{ t.home_label }}</a></div>
 </div></footer>
 <script>window.RV={{ t.js | jsonify }};</script>
-<script src="/assets/review.js?v=1"></script>
+<script src="/assets/review.js?v=2"></script>
 {% include analytics.html %}
 </body>
 </html>
