@@ -25,7 +25,7 @@ layout: null
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BlogPosting",
+  "@type": "Article",
   "headline": {{ page.title | jsonify }},
   "description": {{ page.description | jsonify }},
   "image": {{ img | jsonify }},
@@ -39,11 +39,11 @@ layout: null
 </script>
 </head>
 <body>
-{% include nav-en.html here="blog" %}
+{% include nav-en.html here="insights" %}
 <main id="main">
 <article>
   <header class="band post-head"><div class="band-in">
-    <p class="eyebrow"><a href="/en/blog/">Blog</a>{% if page.topic %} · {{ page.topic | escape }}{% endif %}</p>
+    <p class="eyebrow"><a href="/en/insights/">Insights</a>{% if page.topic %} · {{ page.topic | escape }}{% endif %}</p>
     <h1>{{ page.title | escape }}</h1>
     {% if page.description %}<p class="lead">{{ page.description | escape }}</p>{% endif %}
     <p class="post-meta">Minsun Cho · <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time> · {{ mins }} min read</p>
@@ -57,7 +57,7 @@ layout: null
       <div><b>Minsun Cho</b><p>Korean-English interpreter and founder of All About Connecting. Nearly 10 years in the field, 2,000+ projects across 40+ industries.</p></div>
       <a class="btn" href="/en/#contact">Get in touch</a>
     </aside>
-    {% if page.previous or page.next %}<nav class="pn" aria-label="More posts">
+    {% if page.previous or page.next %}<nav class="pn" aria-label="More insights">
       {% if page.previous %}<a href="{{ page.previous.url }}"><span>Previous</span>{{ page.previous.title | escape }}</a>{% endif %}
       {% if page.next %}<a class="next" href="{{ page.next.url }}"><span>Next</span>{{ page.next.title | escape }}</a>{% endif %}
     </nav>{% endif %}

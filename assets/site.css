@@ -1,4 +1,4 @@
-/* 후기 작성 페이지와 영문 블로그가 함께 쓰는 스타일. 색은 홈페이지와 동일 */
+/* 후기 작성 페이지와 영문 Insights가 함께 쓰는 스타일. 색은 홈페이지와 동일 */
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
   --accent:#4a2ed9;--accent-dk:#3a22b0;--accent-lt:#a08cf2;--accent-bg:#f5f2ff;--accent-bd:#dcd4fa;
@@ -50,7 +50,7 @@ main{flex:1}
 .btn:hover{background:var(--accent-dk)}
 .btn[disabled]{opacity:.6;cursor:default}
 
-/* 블로그 목록 */
+/* Insights 목록 */
 .wrap{width:100%;max-width:1280px;margin:0 auto;padding:56px 60px 96px}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
 .filters button{font:inherit;font-size:.84rem;font-weight:600;color:var(--mid);background:#fff;border:1px solid var(--border);padding:8px 16px;cursor:pointer}
@@ -70,7 +70,7 @@ main{flex:1}
 .post-card time{font-size:.8rem;color:var(--grey);margin-top:auto;padding-top:18px}
 .empty{color:var(--mid)}
 
-/* 블로그 글 */
+/* Insights 글 */
 .post-head .band-in,.article{max-width:720px}
 .post-meta{font-size:.86rem;color:rgba(255,255,255,.66);margin-top:20px}
 .article{margin:0 auto;padding:52px 0 72px}

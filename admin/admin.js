@@ -125,19 +125,19 @@
     token = ''; store.del(TOK); showLink();
   };
 
-  /* ---------- 블로그 ---------- */
+  /* ---------- 인사이트 글 ---------- */
   var posts = null, P = null; // P: 지금 쓰고 있는 글
   async function loadPosts() {
     var ul = $('postrows'); $('draftbox').hidden = !store.get(DRAFT);
     ul.replaceChildren(el('li', { className: 'none', textContent: '불러오는 중' }));
     try { posts = await list('_posts'); } catch (e) { ul.replaceChildren(el('li', { className: 'none', textContent: '목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.' })); return; }
     $('topics').replaceChildren.apply($('topics'), TOPICS.concat(posts.map(function (p) { return p.data.topic; })).filter(function (t, i, a) { return t && a.indexOf(t) === i; }).map(function (t) { return el('option', { value: t }); }));
-    if (!posts.length) { ul.replaceChildren(el('li', { className: 'none', textContent: '아직 올린 글이 없습니다. 첫 글을 올리면 영문 홈페이지에 Blog 메뉴가 생깁니다.' })); return; }
+    if (!posts.length) { ul.replaceChildren(el('li', { className: 'none', textContent: '아직 올린 글이 없습니다. 첫 글을 올리면 영문 홈페이지에 Insights 메뉴가 생깁니다.' })); return; }
     ul.replaceChildren.apply(ul, posts.map(function (p) {
       var slug = p.name.slice(11, -3);
       return el('li', {}, [
         el('div', {}, [el('b', { textContent: p.data.title || slug, lang: 'en' }), el('span', { textContent: p.name.slice(0, 10) + (p.data.topic ? ' · ' + p.data.topic : '') })]),
-        el('a', { className: 'textbtn', href: '/en/blog/' + slug + '/', target: '_blank', rel: 'noopener', textContent: '보기' }),
+        el('a', { className: 'textbtn', href: '/en/insights/' + slug + '/', target: '_blank', rel: 'noopener', textContent: '보기' }),
         el('button', { type: 'button', className: 'ghost', textContent: '고치기', onclick: function () { edit(p); } }),
         el('button', { type: 'button', className: 'ghost danger', textContent: '지우기', onclick: function () { removeFile(p.path, '"' + (p.data.title || slug) + '" 글을 홈페이지에서 지울까요? 되돌릴 수 없습니다.', loadPosts); } })
       ]);
@@ -326,7 +326,7 @@
       Object.keys(P.imgs).forEach(function (u) { if (P.cover === u || body.indexOf(u) >= 0) files.push({ path: u.slice(1), b64: P.imgs[u] }); });
       await commit(files, (P.orig ? 'Update post: ' : 'New post: ') + d.title);
       clearTimeout(saveTimer); store.del(DRAFT); P = null; $('back').click();
-      toast('올렸습니다. 1~2분 뒤 홈페이지에 보입니다.', '/en/blog/' + slug + '/', '글 보기');
+      toast('올렸습니다. 1~2분 뒤 홈페이지에 보입니다.', '/en/insights/' + slug + '/', '글 보기');
     } catch (e) { err.textContent = why(e); }
     finally { b.disabled = false; b.textContent = label; }
   };

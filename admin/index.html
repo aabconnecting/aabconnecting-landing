@@ -16,7 +16,7 @@
 <nav class="nav" aria-label="관리 메뉴">
   <a class="nav-brand" href="/admin/"><b>홈페이지 관리</b><span>All About Connecting</span></a>
   <ul class="nav-links tabs">
-    <li><button type="button" data-tab="blog">블로그</button></li>
+    <li><button type="button" data-tab="blog">인사이트</button></li>
     <li><button type="button" data-tab="review">후기</button></li>
     <li><button type="button" data-tab="link">연결</button></li>
   </ul>
@@ -28,7 +28,7 @@
   <section class="pane narrow" data-pane="link" hidden>
     <h1>처음 한 번만 연결해 주세요</h1>
     <div id="linked" hidden>
-      <p class="box">이 기기는 홈페이지에 연결되어 있습니다. 블로그와 후기 메뉴에서 바로 올리실 수 있습니다.</p>
+      <p class="box">이 기기는 홈페이지에 연결되어 있습니다. 인사이트와 후기 메뉴에서 바로 올리실 수 있습니다.</p>
       <p><button type="button" class="ghost" id="unlink">이 기기에서 연결 끊기</button></p>
     </div>
     <div id="notlinked">
@@ -48,10 +48,10 @@
     </div>
   </section>
 
-  <!-- 블로그 -->
+  <!-- 인사이트 -->
   <section class="pane" data-pane="blog" hidden>
     <div id="bloglist">
-      <div class="top"><h1>영문 블로그</h1><button type="button" class="btn small" id="newpost">새 글 쓰기</button></div>
+      <div class="top"><h1>인사이트 글</h1><button type="button" class="btn small" id="newpost">새 글 쓰기</button></div>
       <p class="box" id="draftbox" hidden>쓰다 만 글이 있습니다. <button type="button" class="textbtn" id="resume">이어서 쓰기</button></p>
       <ul class="rows" id="postrows"></ul>
     </div>
@@ -66,7 +66,7 @@
             <div class="fld"><label for="p-topic">분류</label><input class="inp" id="p-topic" list="topics" maxlength="40" lang="en"><datalist id="topics"></datalist></div>
             <div class="fld"><label for="p-date">날짜</label><input class="inp" id="p-date" type="date"></div>
           </div>
-          <div class="fld"><label for="p-slug">글 주소</label><div class="slug"><span>/en/blog/</span><input class="inp" id="p-slug" maxlength="80" lang="en" spellcheck="false"></div>
+          <div class="fld"><label for="p-slug">글 주소</label><div class="slug"><span>/en/insights/</span><input class="inp" id="p-slug" maxlength="80" lang="en" spellcheck="false"></div>
             <p class="hint" id="slughint">제목을 쓰면 자동으로 만들어집니다.</p></div>
           <div class="fld"><span class="lab">대표 사진 <span class="opt">없어도 됩니다</span></span>
             <div class="coverrow"><img id="coverimg" alt="" hidden><label class="ghost file">사진 고르기<input type="file" accept="image/*" id="coverfile"></label><button type="button" class="textbtn" id="coverdel" hidden>빼기</button></div></div>
@@ -113,6 +113,6 @@
 </main>
 <dialog id="dlg"><p id="dlgmsg"></p><div><button type="button" class="ghost" id="dlgno">취소</button><button type="button" class="btn small" id="dlgyes"></button></div></dialog>
 <script src="marked.umd.js?v=1"></script>
-<script src="admin.js?v=2"></script>
+<script src="admin.js?v=3"></script>
 </body>
 </html>

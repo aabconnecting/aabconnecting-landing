@@ -17,7 +17,7 @@ defaults:
       type: posts
     values:
       layout: blog-post
-      permalink: /en/blog/:title/
+      permalink: /en/insights/:title/
 
 exclude:
   - README.md
