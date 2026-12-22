@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
@@ -19,4 +22,15 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://aabconnecting.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aabconnecting.com/"/>
   </url>
-</urlset>
+  {% if site.posts.size > 0 %}<url>
+    <loc>https://aabconnecting.com/en/blog/</loc>
+    <lastmod>{{ site.posts.first.date | date: "%Y-%m-%d" }}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  {% for p in site.posts %}<url>
+    <loc>{{ p.url | absolute_url }}</loc>
+    <lastmod>{{ p.updated | default: p.date | date: "%Y-%m-%d" }}</lastmod>
+    <priority>0.7</priority>
+  </url>
+  {% endfor %}{% endif %}</urlset>

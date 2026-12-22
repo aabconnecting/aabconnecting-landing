@@ -1,0 +1,67 @@
+---
+layout: null
+title: Blog
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% include head-common.html %}
+<title>Blog: Interpreting, IR and Doing Business in Korea | Connecting Interpretation</title>
+<meta name="description" content="Practical notes on Korean-English interpretation, investor meetings and working with Korean companies, by interpreter Minsun Cho.">
+<meta name="robots" content="{% if site.posts.size > 0 %}index, follow, max-image-preview:large{% else %}noindex, follow{% endif %}">
+<link rel="canonical" href="https://aabconnecting.com/en/blog/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Connecting Interpretation · All About Connecting">
+<meta property="og:title" content="Blog | Connecting Interpretation">
+<meta property="og:description" content="Practical notes on Korean-English interpretation, investor meetings and working with Korean companies.">
+<meta property="og:url" content="https://aabconnecting.com/en/blog/">
+<meta property="og:image" content="https://aabconnecting.com/en/og-image.jpg?v=2">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+{% include nav-en.html here="blog" %}
+<main id="main">
+<header class="band"><div class="band-in">
+  <p class="eyebrow">Blog</p>
+  <h1>Working with Korea, from the interpreter's seat</h1>
+  <p class="lead">Practical notes on interpretation, investor meetings and working with Korean companies.</p>
+</div></header>
+<div class="wrap">
+  {% if site.posts.size > 0 %}
+  <div class="filters" id="filters" role="group" aria-label="Filter by topic" hidden></div>
+  <ul class="posts" id="posts">
+    {% for p in site.posts %}<li class="post-card" data-topic="{{ p.topic | escape }}">
+      {% if p.image %}<img src="{{ p.image | escape }}" alt="" loading="lazy">{% endif %}
+      <div class="post-card-b">
+        {% if p.topic %}<p class="topic">{{ p.topic | escape }}</p>{% endif %}
+        <h2><a href="{{ p.url }}">{{ p.title | escape }}</a></h2>
+        {% if p.description %}<p class="sum">{{ p.description | escape }}</p>{% endif %}
+        <time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: "%B %-d, %Y" }}</time>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}<p class="empty">The first post is on its way.</p>{% endif %}
+</div>
+</main>
+{% include foot-en.html %}
+<script>
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('.post-card')), bar=document.getElementById('filters');
+  var topics=cards.map(function(c){return c.dataset.topic}).filter(function(t,i,a){return t&&a.indexOf(t)===i}).sort();
+  if(!bar||topics.length<2)return;
+  ['All'].concat(topics).forEach(function(t,i){
+    var b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',i===0);
+    b.onclick=function(){
+      [].forEach.call(bar.children,function(x){x.setAttribute('aria-pressed',x===b)});
+      cards.forEach(function(c){c.hidden=i>0&&c.dataset.topic!==t});
+    };
+    bar.appendChild(b);
+  });
+  bar.hidden=false;
+})();
+</script>
+{% include analytics.html %}
+</body>
+</html>

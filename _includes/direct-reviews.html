@@ -1,0 +1,15 @@
+{%- comment -%} 직접 받은 후기 카드. include.lang = ko | en. 영문 홈에는 영어 후기와 영문 번역이 있는 후기만 나옵니다. {%- endcomment -%}
+{%- assign direct_sorted = site.reviews | sort: "date" | reverse -%}
+{%- assign direct_n = 0 -%}
+{%- capture direct_cards -%}
+{%- for r in direct_sorted -%}
+{%- assign txt = r.text -%}{%- assign tr = false -%}
+{%- if include.lang == "en" and r.lang != "en" -%}{%- assign txt = r.text_en -%}{%- assign tr = true -%}{%- endif -%}
+{%- if include.lang == "ko" and r.lang == "en" and r.text_ko -%}{%- assign txt = r.text_ko -%}{%- assign tr = true -%}{%- endif -%}
+{%- if txt and txt != "" -%}
+{%- assign direct_n = direct_n | plus: 1 -%}
+{%- assign off = 5 | minus: r.rating %}
+    <div class="testi-card"{% if direct_n > 9 %} hidden{% endif %}><div class="testi-platform">● {% if include.lang == "en" %}Direct client{% else %}직접 의뢰{% endif %}{% if r.service and r.service != "" and r.lang == include.lang %} · {{ r.service | escape }}{% endif %}</div><div class="testi-stars" role="img" aria-label="{{ r.rating }}/5">{% for i in (1..r.rating) %}★{% endfor %}{% if off > 0 %}{% for i in (1..off) %}☆{% endfor %}{% endif %}</div><div class="testi-qmark">"</div><p class="testi-text">{{ txt | escape | newline_to_br }}</p><div class="testi-footer"><span class="testi-author">{% if include.lang == "en" and r.by_en %}{{ r.by_en | escape }}{% else %}{{ r.name | escape }}{% endif %}{% if r.role and r.role != "" and r.lang == include.lang or r.role and r.role != "" and include.lang == "ko" %}<span style="display:block;font-weight:400;color:var(--mid);margin-top:2px;">{{ r.role | escape }}</span>{% endif %}</span><span class="testi-src" style="text-align:right;flex-shrink:0;margin-left:12px;">{{ r.date | date: "%Y.%m" }}{% if tr %}<br>{% if include.lang == "en" %}Translated{% else %}번역{% endif %}{% endif %}</span></div></div>
+{%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}

@@ -1,0 +1,23 @@
+# GitHub Pages(Jekyll) 설정. 글과 후기 파일을 올리면 목록과 페이지가 자동으로 만들어집니다.
+title: All About Connecting
+url: https://aabconnecting.com
+timezone: Asia/Seoul
+future: true
+markdown: kramdown
+kramdown:
+  input: GFM
+
+collections:
+  reviews:
+    output: false
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: blog-post
+      permalink: /en/blog/:title/
+
+exclude:
+  - README.md

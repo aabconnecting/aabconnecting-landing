@@ -1,0 +1,70 @@
+---
+layout: null
+---
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign mins = words | divided_by: 220 | plus: 1 -%}
+{%- if page.image -%}{%- assign img = page.image | absolute_url -%}{%- else -%}{%- assign img = "/en/og-image.jpg?v=2" | absolute_url -%}{%- endif -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% include head-common.html %}
+<title>{{ page.title | escape }} | Connecting Interpretation</title>
+<meta name="description" content="{{ page.description | escape }}">
+<meta name="author" content="Minsun Cho">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Connecting Interpretation · All About Connecting">
+<meta property="og:title" content="{{ page.title | escape }}">
+<meta property="og:description" content="{{ page.description | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ img }}">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="{{ page.date | date: '%Y-%m-%d' }}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": {{ page.title | jsonify }},
+  "description": {{ page.description | jsonify }},
+  "image": {{ img | jsonify }},
+  "datePublished": "{{ page.date | date: '%Y-%m-%d' }}",
+  "dateModified": "{{ page.updated | default: page.date | date: '%Y-%m-%d' }}",
+  "inLanguage": "en",
+  "mainEntityOfPage": {{ page.url | absolute_url | jsonify }},
+  "author": {"@type": "Person", "name": "Minsun Cho", "jobTitle": "Korean-English Interpreter", "url": "https://aabconnecting.com/en/", "sameAs": ["https://www.linkedin.com/in/minsuncho-aabconnecting/"]},
+  "publisher": {"@type": "Organization", "name": "All About Connecting", "url": "https://aabconnecting.com/", "logo": {"@type": "ImageObject", "url": "https://aabconnecting.com/android-chrome-512x512.png"}}
+}
+</script>
+</head>
+<body>
+{% include nav-en.html here="blog" %}
+<main id="main">
+<article>
+  <header class="band post-head"><div class="band-in">
+    <p class="eyebrow"><a href="/en/blog/">Blog</a>{% if page.topic %} · {{ page.topic | escape }}{% endif %}</p>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.description %}<p class="lead">{{ page.description | escape }}</p>{% endif %}
+    <p class="post-meta">Minsun Cho · <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time> · {{ mins }} min read</p>
+  </div></header>
+  <div class="article">
+    {% if page.image %}<img class="cover" src="{{ page.image | escape }}" alt="{{ page.image_alt | default: page.title | escape }}">{% endif %}
+    <div class="prose">
+{{ content }}
+    </div>
+    <aside class="author">
+      <div><b>Minsun Cho</b><p>Korean-English interpreter and founder of All About Connecting. Nearly 10 years in the field, 2,000+ projects across 40+ industries.</p></div>
+      <a class="btn" href="/en/#contact">Get in touch</a>
+    </aside>
+    {% if page.previous or page.next %}<nav class="pn" aria-label="More posts">
+      {% if page.previous %}<a href="{{ page.previous.url }}"><span>Previous</span>{{ page.previous.title | escape }}</a>{% endif %}
+      {% if page.next %}<a class="next" href="{{ page.next.url }}"><span>Next</span>{{ page.next.title | escape }}</a>{% endif %}
+    </nav>{% endif %}
+  </div>
+</article>
+</main>
+{% include foot-en.html %}
+{% include analytics.html %}
+</body>
+</html>
