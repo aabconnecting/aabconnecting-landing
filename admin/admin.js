@@ -333,28 +333,22 @@
 
   /* ---------- 후기 ---------- */
   var R = null; // 고치고 있는 후기
-  function trLabels() {
-    var ko = $('r-lang').value === 'ko';
-    $('byenbox').hidden = !ko; $('trlab').textContent = ko ? '영문 번역' : '국문 번역';
-    $('trhint').textContent = ko ? '적어 두면 영문 홈페이지에도 보입니다. 비워 두면 국문 홈페이지에만 보입니다.' : '비워 두면 국문 홈페이지에도 영어 원문이 보입니다.';
-  }
-  $('r-lang').onchange = trLabels;
   function fillReview(d, orig, head, sub) {
-    R = orig; $('r-text').value = d.text || ''; $('r-lang').value = d.lang === 'en' ? 'en' : 'ko'; $('r-rating').value = String(Math.min(5, Math.max(1, +d.rating || 5)));
+    R = orig; $('r-text').value = d.text || ''; $('r-rating').value = String(Math.min(5, Math.max(1, +d.rating || 5)));
     $('r-name').value = d.name || ''; $('r-role').value = d.role || ''; $('r-service').value = d.service || ''; $('r-date').value = /^\d{4}-\d\d-\d\d$/.test(d.date) ? d.date : today();
-    $('r-tr').value = (d.lang === 'en' ? d.text_ko : d.text_en) || ''; $('r-by').value = d.by_en || ''; trLabels(); $('rerr').textContent = '';
+    $('rerr').textContent = '';
     if (head) $('rvh').textContent = head; if (sub) $('rvsub').textContent = sub;
     $('rpub').textContent = orig ? '고친 내용 올리기' : '홈페이지에 올리기';
   }
   async function loadReviews() {
     var ul = $('rvrows'), rs; ul.replaceChildren(el('li', { className: 'none', textContent: '불러오는 중' }));
     try { rs = await list('_reviews'); } catch (e) { ul.replaceChildren(el('li', { className: 'none', textContent: '목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.' })); return; }
-    if (!rs.length) { ul.replaceChildren(el('li', { className: 'none', textContent: '아직 없습니다. 첫 후기를 올리면 홈페이지 후기 칸에 "직접 받은 후기" 탭이 생깁니다.' })); return; }
+    if (!rs.length) { ul.replaceChildren(el('li', { className: 'none', textContent: '아직 없습니다. 첫 후기를 올리면 영문 홈페이지 Reviews에 "Direct clients" 탭이 생깁니다.' })); return; }
     ul.replaceChildren.apply(ul, rs.map(function (r) {
       var d = r.data, t = String(d.text || '');
       return el('li', {}, [
         el('div', {}, [el('b', { textContent: d.name + (d.role ? ', ' + d.role : '') }), el('span', { textContent: d.date + ' · 별점 ' + d.rating + ' · ' + (t.length > 60 ? t.slice(0, 60) + '...' : t) })]),
-        el('button', { type: 'button', className: 'ghost', textContent: '고치기', onclick: function () { fillReview(d, r.path, '후기 고치기', '오타나 표시 이름을 고치거나 번역을 더할 때 쓰세요.'); window.scrollTo(0, 0); } }),
+        el('button', { type: 'button', className: 'ghost', textContent: '고치기', onclick: function () { fillReview(d, r.path, '후기 고치기', '오타나 표시 이름을 고칠 때 쓰세요.'); window.scrollTo(0, 0); } }),
         el('button', { type: 'button', className: 'ghost danger', textContent: '지우기', onclick: function () { removeFile(r.path, d.name + ' 님의 후기를 홈페이지에서 지울까요? 되돌릴 수 없습니다.', loadReviews); } })
       ]);
     }));
@@ -365,15 +359,14 @@
     if (!v('r-text')) { err.textContent = '후기 내용을 적어 주세요.'; $('r-text').focus(); return; }
     if (!v('r-name')) { err.textContent = '표시할 이름을 적어 주세요.'; $('r-name').focus(); return; }
     if (needLink()) return;
-    var d = { date: v('r-date') || today(), rating: +v('r-rating'), lang: v('r-lang'), name: v('r-name'), role: v('r-role'), service: v('r-service'), text: v('r-text') };
-    d[d.lang === 'ko' ? 'text_en' : 'text_ko'] = v('r-tr'); if (d.lang === 'ko') d.by_en = v('r-by');
+    var d = { date: v('r-date') || today(), rating: +v('r-rating'), name: v('r-name'), role: v('r-role'), service: v('r-service'), text: v('r-text') };
     var path = R || '_reviews/' + d.date + '-' + hash(d.name + d.text) + '.md';
     b.disabled = true; b.textContent = '올리는 중';
     try {
       if (!R && (await list('_reviews')).some(function (r) { return r.path === path; })) { err.textContent = '이미 올라가 있는 후기입니다.'; return; }
       await commit([{ path: path, text: front(d) }], (R ? 'Update' : 'Add') + ' client review ' + d.date);
       label = '홈페이지에 올리기'; fillReview({}, null, '후기 올리기'); history.replaceState(null, '', location.pathname); loadReviews();
-      toast('올렸습니다. 1~2분 뒤 홈페이지에 보입니다.', d.lang === 'en' ? '/en/#testimonials' : '/#testimonials', '홈페이지 보기');
+      toast('올렸습니다. 1~2분 뒤 홈페이지에 보입니다.', '/en/#testimonials', '홈페이지 보기');
     } catch (e) { err.textContent = why(e); }
     finally { b.disabled = false; b.textContent = label; }
   };
