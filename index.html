@@ -427,6 +427,11 @@ section { padding:100px 60px; }
 .f-textarea { resize:none; height:96px; }
 .f-btn { background:var(--accent); color:#fff; border:none; cursor:pointer; font-family:inherit; font-size:0.82rem; font-weight:700; padding:15px 34px; align-self:flex-start; transition:background 0.2s; }
 .f-btn:hover { background:var(--accent-dk); }
+.f-privacy { font-size:0.78rem; line-height:1.75; color:var(--mid); }
+.f-privacy summary { cursor:pointer; color:var(--accent); font-weight:700; padding:6px 0; }
+.f-privacy ul { margin:4px 0 0; padding:14px 16px 14px 32px; background:var(--bg-soft); border:1px solid var(--border); list-style:disc; }
+.f-privacy li+li { margin-top:6px; }
+.f-privacy a { color:var(--accent); }
 
 /* FOOTER */
 footer { background:var(--hero-bg); color:#fff; padding:48px 60px; }
@@ -804,6 +809,19 @@ footer { background:var(--hero-bg); color:#fff; padding:48px 60px; }
           <select class="f-select" name="요청서비스"><option value="">선택해주세요</option><option>동시통역</option><option>순차통역</option><option>기업 IR / 영문 PT 대행</option><option>한·영 MC</option><option>복합 서비스</option></select>
         </div>
         <div class="f-row"><label class="f-lbl">일정 및 문의 내용</label><textarea class="f-textarea" name="문의내용" placeholder="날짜, 시간, 장소, 행사 내용 등을 간략히 적어주세요."></textarea></div>
+        <div class="f-privacy">
+          <p>적어 주신 정보는 문의 답변과 견적·계약 상담에만 쓰고, 상담이 끝나 필요 없어지면 지웁니다.</p>
+          <details><summary>개인정보 안내 자세히 보기</summary>
+            <ul>
+              <li>받는 정보: 성함, 연락처 또는 이메일(필수), 회사명, 요청 서비스, 문의 내용(선택)</li>
+              <li>쓰는 목적: 문의 답변, 견적과 계약 상담</li>
+              <li>보관 기간: 상담이 끝날 때까지. 계약한 경우에는 관련 법에서 정한 기간 동안 보관합니다.</li>
+              <li>해외 저장: 문의하기를 누르면 위 정보가 문의 전달을 맡은 Formspree(formspree.io)의 미국 서버로 전송되어 저장되고, 메일로 전달됩니다. 보관 목적과 기간은 위와 같습니다.</li>
+              <li>해외 저장을 원하지 않으시면 이 폼 대신 전화로 문의해 주세요. 폼을 쓰지 않아도 불이익은 없습니다.</li>
+              <li>내 정보 확인, 수정, 삭제 요청: 조민선, <a href="mailto:minsuncho@aabconnecting.com">minsuncho@aabconnecting.com</a></li>
+            </ul>
+          </details>
+        </div>
         <button class="f-btn" type="submit">문의하기 →</button>
       </form>
     </div>

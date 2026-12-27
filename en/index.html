@@ -62,7 +62,7 @@ layout: null
   "@type": "ProfessionalService",
   "name": "Connecting Interpretation",
   "alternateName": ["커넥팅 통역", "올어바웃커넥팅", "All About Connecting"],
-  "description": "Korean-English simultaneous & consecutive interpretation, IR pitching, VC meeting interpretation, Trusted relationships across Korean conglomerates, government, and SMEs, English presentation delivery & consulting. Nearly 10 years of experience, 2,000+ projects.",
+  "description": "Korean-English simultaneous & consecutive interpretation, IR pitching, VC meeting interpretation, English MC, English presentation delivery & consulting. Nearly 10 years of experience, 2,000+ projects.",
   "url": "https://aabconnecting.com/en/",
   "image": "https://aabconnecting.com/en/og-image.jpg",
   "telephone": "+82-10-5674-0478",
@@ -81,7 +81,7 @@ layout: null
     "@type": "Country",
     "name": "Republic of Korea"
   },
-  "serviceType": ["Simultaneous interpretation", "Consecutive interpretation", "Corporate IR pitching interpretation", "Trusted relationships across Korean conglomerates, government, and SMEs", "English presentation delivery", "Korean-English business interpretation"],
+  "serviceType": ["Simultaneous interpretation", "Consecutive interpretation", "Corporate IR pitching interpretation", "English MC", "English presentation delivery", "Korean-English business interpretation"],
   "knowsLanguage": ["ko", "en"],
   "sameAs": [
     "https://kmong.com/gig/140985",
@@ -102,7 +102,7 @@ layout: null
   },
   "url": "https://aabconnecting.com/en/",
   "knowsLanguage": ["ko", "en"],
-  "knowsAbout": ["IT interpretation", "AI interpretation", "Blockchain interpretation", "Medical interpretation", "IR pitching interpretation", "VC investment meeting interpretation", "Trusted relationships across Korean conglomerates, government, and SMEs", "English presentation delivery"],
+  "knowsAbout": ["IT interpretation", "AI interpretation", "Blockchain interpretation", "Medical interpretation", "IR pitching interpretation", "VC investment meeting interpretation", "English MC", "English presentation delivery"],
   "description": "Korean-English interpreter and Korea market specialist with nearly 10 years of experience. Trusted by APEC Korea 2025 Summit live broadcasts, the Korea-US-Japan Trilateral Summit, and Korea's leading corporations. Helping global businesses with interpretation, market entry, B2B partnerships, and KOL introductions."
 }
 </script>
@@ -454,6 +454,11 @@ section { padding:100px 60px; }
 .f-textarea { resize:none; height:96px; }
 .f-btn { background:var(--accent); color:#fff; border:none; cursor:pointer; font-family:inherit; font-size:0.82rem; font-weight:700; padding:15px 34px; align-self:flex-start; transition:background 0.2s; }
 .f-btn:hover { background:var(--accent-dk); }
+.f-privacy { font-size:0.78rem; line-height:1.75; color:var(--mid); }
+.f-privacy summary { cursor:pointer; color:var(--accent); font-weight:700; padding:6px 0; }
+.f-privacy ul { margin:4px 0 0; padding:14px 16px 14px 32px; background:var(--bg-soft); border:1px solid var(--border); list-style:disc; }
+.f-privacy li+li { margin-top:6px; }
+.f-privacy a { color:var(--accent); }
 
 /* FOOTER */
 footer { background:var(--hero-bg); color:#fff; padding:48px 60px; }
@@ -662,7 +667,7 @@ footer { background:var(--hero-bg); color:#fff; padding:48px 60px; }
       <div class="career-tags">
         <span class="tag-solid">Deep expertise across IT, AI, blockchain, healthcare, energy, and manufacturing</span>
         <span class="tag-solid">Direct experience with IR pitches, VC meetings, and global investor relations</span>
-        <span class="tag-solid">Trusted relationships across Korean conglomerates, government, and SMEs</span>
+        <span class="tag-solid">English MC</span>
         <span class="tag-solid">End-to-end Korea entry support — from research to introductions to deal closing</span>
       </div>
       <div class="inquiry-box">
@@ -699,7 +704,7 @@ footer { background:var(--hero-bg); color:#fff; padding:48px 60px; }
           <div class="history-head" onclick="toggleSec(this)"><span class="history-head-label">MC &amp; Presentation Delivery</span><span class="history-head-arrow">▼</span></div>
           <div class="history-body"><ul class="history-list">
             <li>World Wheelchair Curling Championships (bilingual MC)</li>
-            <li>ICP Hacker House / Incheon IB Forum (Trusted relationships across Korean conglomerates, government, and SMEs)</li>
+            <li>ICP Hacker House / Incheon IB Forum (English MC)</li>
             <li>ACT / IGC Summit (bilingual MC)</li>
             <li>Numerous corporate IR presentations &amp; English PT delivery</li>
           </ul></div>
@@ -879,6 +884,19 @@ footer { background:var(--hero-bg); color:#fff; padding:48px 60px; }
           <select class="f-select" name="요청서비스"><option value="">Please select</option><option>Korean-English Interpretation</option><option>Korea Market Entry Consulting</option><option>B2B Business Development</option><option>KOL & Strategic Introductions</option><option>Multiple services</option><option>Other / not sure yet</option></select>
         </div>
         <div class="f-row"><label class="f-lbl">Schedule &amp; details</label><textarea class="f-textarea" name="문의내용" placeholder="Date, time, location, event details, etc."></textarea></div>
+        <div class="f-privacy">
+          <p>I use your details only to answer your inquiry and discuss a quote or contract, and delete them once they are no longer needed.</p>
+          <details><summary>Privacy details</summary>
+            <ul>
+              <li>What I collect: name and phone or email (required); company, service requested, and message (optional)</li>
+              <li>Why: to reply to your inquiry and discuss a quote or contract</li>
+              <li>How long: until our discussion ends. If we sign a contract, records are kept for the period required by law.</li>
+              <li>Stored overseas: when you press Send, your details go to servers in the United States run for Formspree (formspree.io), the form service I use, and are then emailed to me. The purpose and period are the same as above.</li>
+              <li>If you prefer not to have your details stored there, please call me instead. There is no disadvantage to not using this form.</li>
+              <li>To see, correct, or delete your details: Minsun Cho, <a href="mailto:minsuncho@aabconnecting.com">minsuncho@aabconnecting.com</a></li>
+            </ul>
+          </details>
+        </div>
         <button class="f-btn" type="submit">Send inquiry →</button>
       </form>
     </div>
