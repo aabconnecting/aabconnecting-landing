@@ -19,7 +19,7 @@ layout: null
 <meta name="keywords" content="korea market entry, korean market consultant, korea business development, b2b korea, korean interpreter, korea market research, korean market entry strategy, korea kol, korean business introductions, korea expansion, enter korean market, korea b2b partnerships, korean partner introductions">
 <meta name="author" content="조민선 / 올어바웃커넥팅">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="language" content="Korean">
+<meta name="language" content="English">
 <meta name="geo.region" content="KR">
 <meta name="geo.placename" content="Seoul, South Korea">
 
@@ -733,6 +733,7 @@ footer { background:var(--hero-bg); color:#fff; padding:48px 60px; }
         <p><strong>Bilingual MC</strong><br>Professional event hosting in English and Korean for international forums, corporate launches, and award ceremonies — confident, balanced, and culturally aware.</p>
       </div>
       <div class="svc-tags"><span class="svc-tag">Simultaneous</span><span class="svc-tag">Consecutive</span><span class="svc-tag">Conference</span><span class="svc-tag">Live broadcast</span><span class="svc-tag">English MC</span><span class="svc-tag">Bilingual MC</span></div>
+      <p style="margin-top:20px;"><a href="/en/korean-english-interpreter-seoul/" style="font-size:0.84rem;font-weight:700;color:var(--accent);">Korean-English interpreter for business meetings</a></p>
     </div>
     <div class="svc-card reveal d1">
       <div class="svc-num">02 — Market Entry</div><div class="svc-title">Korea Market Entry Consulting</div>
@@ -826,7 +827,7 @@ footer { background:var(--hero-bg); color:#fff; padding:48px 60px; }
   <div class="reveal"><p class="sec-eyebrow">Reviews</p><h2 class="sec-title">Real client <span class="hl">reviews</span></h2></div>
   <div class="testi-source-tabs reveal d1">
     {% if direct_n > 0 %}<div class="testi-tab active" onclick="switchTab('direct',this)">Direct clients ({{ direct_n }} review{% if direct_n > 1 %}s{% endif %})</div>{% endif %}
-    <div class="testi-tab{% if direct_n == 0 %} active{% endif %}" onclick="switchTab('kmong',this)">Kmong (4.9 · 95 reviews)</div>
+    <div class="testi-tab{% if direct_n == 0 %} active{% endif %}" onclick="switchTab('kmong',this)">Kmong (4.9 · 103 reviews)</div>
     <div class="testi-tab" onclick="switchTab('soomgo',this)">Soomgo (5.0 · 73 reviews)</div>
   </div>
   <div class="testi-panel{% if direct_n == 0 %} active{% endif %}" id="panel-kmong">
@@ -914,6 +915,7 @@ footer { background:var(--hero-bg); color:#fff; padding:48px 60px; }
       <a href="https://kmong.com/gig/140985" target="_blank">Kmong profile</a>
       <a href="https://soomgo.com/profile/users/351644" target="_blank">Soomgo profile</a>
       {% if site.posts.size > 0 %}<a href="/en/insights/">Insights</a>{% endif %}
+      <a href="/en/korean-english-interpreter-seoul/">Business meeting interpreter</a>
       <a href="/en/review/">Leave a review</a>
       <a href="#contact">Contact</a>
     </div>
@@ -939,7 +941,7 @@ footer { background:var(--hero-bg); color:#fff; padding:48px 60px; }
     e.preventDefault();
     const form = e.target;
     const btn = form.querySelector('.f-btn');
-    btn.textContent = '전송 중...';
+    btn.textContent = 'Sending...';
     btn.disabled = true;
 
     const formData = new FormData(form);
@@ -950,15 +952,15 @@ footer { background:var(--hero-bg); color:#fff; padding:48px 60px; }
     })
     .then(response => {
       if (response.ok) {
-        btn.textContent = '✓ 접수 완료 — 빠른 시일 내에 연락드리겠습니다';
+        btn.textContent = 'Sent. I will get back to you soon.';
         btn.style.background = '#1a7a40';
         form.reset();
       } else {
-        throw new Error('전송 실패');
+        throw new Error('Send failed');
       }
     })
     .catch(() => {
-      btn.textContent = '⚠ 전송 실패 — 이메일/전화로 연락 부탁드립니다';
+      btn.textContent = 'Not sent. Please email or call me instead.';
       btn.style.background = '#a94442';
       btn.disabled = false;
     });
