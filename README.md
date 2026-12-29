@@ -5,6 +5,7 @@ aabconnecting.com 홈페이지. GitHub Pages가 main 브랜치를 Jekyll로 빌�
 | 위치 | 내용 |
 | --- | --- |
 | `index.html`, `en/index.html` | 국문·영문 홈. 후기 받기와 인사이트는 영문에만 있습니다. `en/index.html` 맨 위 `---` 두 줄은 후기·인사이트를 자동으로 넣기 위한 것이라 지우면 안 됩니다. |
+| `en/korean-english-interpreter-seoul/` | 영문 통역 전용 페이지(비즈니스 미팅·협상). FAQ를 고칠 때는 화면 글과 위쪽 JSON-LD 글을 똑같이 맞춥니다. |
 | `_posts/YYYY-MM-DD-slug.md` | 영문 인사이트 글. 주소는 `/en/insights/slug/`. 첫 글이 올라가면 메뉴와 홈의 Insights 칸이 자동으로 나타납니다. |
 | `_reviews/YYYY-MM-DD-xxxx.md` | 직접 받은 후기. 하나라도 있으면 영문 홈 후기 칸에 탭이 나타납니다. 이 저장소는 공개이므로 고객 연락처를 넣지 않습니다. |
 | `en/review/` | 고객에게 보내는 후기 작성 페이지. 문의 폼과 같은 Formspree로 전송됩니다. |
