@@ -3,7 +3,7 @@ layout: null
 ---
 {%- assign words = content | strip_html | number_of_words -%}
 {%- assign mins = words | divided_by: 220 | plus: 1 -%}
-{%- if page.image -%}{%- assign img = page.image | absolute_url -%}{%- else -%}{%- assign img = "/en/og-image.jpg?v=2" | absolute_url -%}{%- endif -%}
+{%- if page.image -%}{%- assign img = page.image | absolute_url -%}{%- else -%}{%- assign img = "/en/og-image.jpg?v=3" | absolute_url -%}{%- endif -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
