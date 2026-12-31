@@ -2,6 +2,8 @@
 title: "Business Meetings with Large Korean Companies: What Overseas Sales Teams Miss"
 description: "Why deals with large Korean companies take longer than expected, and what to prepare before your meeting, from a Korean-English interpreter."
 topic: "Korea Market Entry"
+image: "/assets/blog/business-meetings-large-korean-companies-cover.jpg"
+image_alt: "Minsun Cho, Korean-English interpreter, listening through headphones in an interpreting booth"
 ---
 A first meeting with a large Korean company often goes well. People are polite, the questions are good, and you leave expecting a follow-up. Then months pass and little seems to happen.
 
