@@ -1,0 +1,44 @@
+# 실제 홈페이지를 열어 저장소 내용, 화면, 외부 프로필을 확인하고 기록만 남깁니다.
+# 매달 1일과 15일 정기 점검(오전 7시 45분) 전에, 그리고 홈페이지가 새로 올라갈 때마다 돕니다.
+name: live-check
+on:
+  schedule:
+    # 협정 세계시 기준. 한국 시간으로 15일과 1일 새벽 4시 43분 (말일 계산이 안 돼 28~31일에 모두 돕니다)
+    - cron: '43 19 14,28-31 * *'
+  workflow_run:
+    workflows: ['pages-build-deployment', 'pages build and deployment']
+    types: [completed]
+  pull_request:
+    paths: ['tools/site-check/**', '.github/workflows/live-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: live-check-${{ github.event_name }}
+  cancel-in-progress: true
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # PR에서도 지금 올라가 있는 홈페이지(main)와 비교합니다.
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || 'main' }}
+          fetch-depth: 0
+      - name: 준비
+        working-directory: tools/site-check
+        run: npm install --no-audit --no-fund && npm install --no-save --no-audit --no-fund playwright-core@1.66.1
+      - name: 저장소 점검
+        working-directory: tools/site-check
+        run: DUMP=dump.json node check.mjs || true
+      - name: 실제 홈페이지 확인
+        working-directory: tools/site-check
+        run: DUMP=dump.json SHOTS=shots node live.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots
+          path: tools/site-check/shots
+          retention-days: 30
+          if-no-files-found: ignore
