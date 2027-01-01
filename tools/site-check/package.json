@@ -1,0 +1,8 @@
+{
+  "name": "site-check",
+  "private": true,
+  "type": "module",
+  "description": "aabconnecting.com SEO/GEO 기술 점검",
+  "scripts": { "check": "node check.mjs" },
+  "dependencies": { "cheerio": "^1.0.0", "gray-matter": "^4.0.3", "liquidjs": "^10.0.0", "marked": "^15.0.0" }
+}

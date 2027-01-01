@@ -18,6 +18,21 @@ title: Insights
 <meta property="og:image" content="https://aabconnecting.com/en/og-image.jpg?v=3">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
+{% if site.posts.size > 0 %}<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Insights",
+  "description": "Practical notes on Korean-English interpretation, investor meetings and working with Korean companies.",
+  "url": "https://aabconnecting.com/en/insights/",
+  "inLanguage": "en",
+  "author": {"@type": "Person", "@id": "https://aabconnecting.com/en/#minsun-cho", "name": "Minsun Cho"},
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [{% for p in site.posts %}{"@type": "ListItem", "position": {{ forloop.index }}, "url": {{ p.url | absolute_url | jsonify }}, "name": {{ p.title | jsonify }}}{% unless forloop.last %}, {% endunless %}{% endfor %}]
+  }
+}
+</script>{% endif %}
 </head>
 <body>
 {% include nav-en.html here="insights" %}

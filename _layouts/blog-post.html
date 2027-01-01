@@ -33,7 +33,7 @@ layout: null
   "dateModified": "{{ page.updated | default: page.date | date: '%Y-%m-%d' }}",
   "inLanguage": "en",
   "mainEntityOfPage": {{ page.url | absolute_url | jsonify }},
-  "author": {"@type": "Person", "name": "Minsun Cho", "jobTitle": "Korean-English Interpreter", "url": "https://aabconnecting.com/en/", "sameAs": ["https://www.linkedin.com/in/minsuncho-aabconnecting/"]},
+  "author": {"@type": "Person", "@id": "https://aabconnecting.com/en/#minsun-cho", "name": "Minsun Cho", "jobTitle": "Korean-English Interpreter", "url": "https://aabconnecting.com/en/", "sameAs": ["https://www.linkedin.com/in/minsuncho-aabconnecting/", "https://www.proz.com/interpreter/4846654", "https://www.interpreters.travel/en/seoul/2161/interpreter/65967", "https://lingohaus.com/en/all-interpreters/277959-ID277959-English-Korean-Seoul-South-Korea"]},
   "publisher": {"@type": "Organization", "name": "All About Connecting", "url": "https://aabconnecting.com/", "logo": {"@type": "ImageObject", "url": "https://aabconnecting.com/android-chrome-512x512.png"}}
 }
 </script>
@@ -54,7 +54,7 @@ layout: null
 {{ content }}
     </div>
     <aside class="author">
-      <div><b>Minsun Cho</b><p>Korean-English interpreter and founder of All About Connecting. Nearly 10 years in the field, 2,000+ projects across 40+ industries.</p></div>
+      <div><b>Minsun Cho</b><p>Korean-English interpreter and founder of All About Connecting. In her 10th year in the field, with 2,000+ projects across 40+ industries.</p></div>
       <a class="btn" href="/en/#contact">Get in touch</a>
     </aside>
     {% if page.previous or page.next %}<nav class="pn" aria-label="More insights">
