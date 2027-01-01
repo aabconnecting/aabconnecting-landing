@@ -6,7 +6,7 @@ layout: null
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://aabconnecting.com/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://aabconnecting.com/"/>
@@ -24,7 +24,13 @@ layout: null
   </url>
   <url>
     <loc>https://aabconnecting.com/en/korean-english-interpreter-seoul/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://aabconnecting.com/buyer-meeting-interpretation/</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
