@@ -44,7 +44,7 @@ const missing = await get(fresh(SITE + '/no-such-page-check/'));
 if (missing.status !== 404) bad.push(`없는 주소인데 ${missing.status}로 답합니다`);
 
 line('== 주소 연결');
-for (const u of ['http://aabconnecting.com/', 'https://www.aabconnecting.com/', 'https://interpret.aabconnecting.com/', 'https://interpret-aabconnecting.netlify.app/']) {
+for (const u of ['http://aabconnecting.com/', 'https://www.aabconnecting.com/', 'https://interpret-aabconnecting.netlify.app/']) {
   const r = await get(u), h = new URL(u).hostname;
   const cname = await dns.resolveCname(h).catch(() => []), ip = await dns.resolve4(h).catch(() => []);
   line(`  ${u} 접속 ${r.status || r.error} ${r.headers.get('location') ? '→ ' + r.headers.get('location') : ''} [DNS ${cname.join(',') || ip.join(',') || '없음'}]`);
@@ -74,14 +74,11 @@ for (const [w, h] of [[1280, 800], [390, 844]]) for (const p of repo.pages) {
   await page.close();
 }
 
-// LinkedIn은 자동 접속을 허용하지 않아 넣지 않습니다. 대표가 직접 눌러 확인합니다.
+// LinkedIn, ProZ, interpreters.travel, 숨고는 자동 접속을 막고 있어 넣지 않습니다. 정기 점검에서 따로 보거나 대표가 눌러 확인합니다.
 line('== 외부 프로필');
 for (const [name, u] of [
-  ['ProZ', 'https://www.proz.com/interpreter/4846654'],
-  ['interpreters.travel', 'https://www.interpreters.travel/en/seoul/2161/interpreter/65967'],
   ['Lingohaus', 'https://lingohaus.com/en/all-interpreters/277959-ID277959-English-Korean-Seoul-South-Korea'],
   ['크몽', 'https://kmong.com/gig/140985'],
-  ['숨고', 'https://soomgo.com/profile/users/351644'],
 ]) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, locale: 'ko-KR' });
   try {
