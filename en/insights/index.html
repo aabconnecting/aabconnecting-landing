@@ -26,7 +26,7 @@ title: Insights
   "description": "Practical notes on Korean-English interpretation, investor meetings and working with Korean companies.",
   "url": "https://aabconnecting.com/en/insights/",
   "inLanguage": "en",
-  "author": {"@type": "Person", "@id": "https://aabconnecting.com/en/#minsun-cho", "name": "Minsun Cho", "url": "https://aabconnecting.com/en/", "sameAs": ["https://www.linkedin.com/in/minsuncho-aabconnecting/", "https://www.proz.com/interpreter/4846654", "https://www.interpreters.travel/en/seoul/2161/interpreter/65967", "https://lingohaus.com/en/all-interpreters/277959-ID277959-English-Korean-Seoul-South-Korea"]},
+  "author": {"@type": "Person", "@id": "https://aabconnecting.com/en/#minsun-cho", "name": "Minsun Cho", "url": "https://aabconnecting.com/en/", "sameAs": ["https://www.linkedin.com/in/minsuncho-aabconnecting/", "https://www.proz.com/interpreter/4846654", "https://www.interpreters.travel/en/seoul/2161/interpreter/65967", "https://lingohaus.com/en/all-interpreters/277959-ID277959-English-Korean-Seoul-South-Korea", "https://www.eqqui.com/profile/hvHnfU3tfGuIR6Bw78uvxyPF8R9d7n4h"]},
   "mainEntity": {
     "@type": "ItemList",
     "itemListElement": [{% for p in site.posts %}{"@type": "ListItem", "position": {{ forloop.index }}, "url": {{ p.url | absolute_url | jsonify }}, "name": {{ p.title | jsonify }}}{% unless forloop.last %}, {% endunless %}{% endfor %}]
