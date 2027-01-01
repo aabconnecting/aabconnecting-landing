@@ -123,6 +123,8 @@ for (const p of pages) {
   for (const [map, v, n] of [[titles, title, 'title'], [descs, desc, 'description']]) if (v) { if (map.has(v)) add('warn', url, `${n}이 ${map.get(v)}와 같습니다`); else map.set(v, url); }
   if (!p.canonical) add('error', url, 'canonical 없음');
   for (const k of ['og:title', 'og:description', 'og:image', 'og:url']) if (!$(`meta[property="${k}"]`).attr('content')) add('warn', url, `${k} 없음`);
+  if (!$('meta[property="og:site_name"]').attr('content')) add('warn', url, 'og:site_name 없음');
+  if (!$('meta[name="twitter:card"]').attr('content')) add('warn', url, 'twitter:card 없음');
   const ogu = $('meta[property="og:url"]').attr('content'); if (ogu && p.canonical && ogu !== p.canonical) add('warn', url, `og:url(${ogu})과 canonical이 다릅니다`);
   const ogi = $('meta[property="og:image"]').attr('content'); if (ogi?.startsWith(SITE) && !exists(new URL(ogi).pathname)) add('error', url, `og:image 파일 없음 ${ogi}`);
   p.alts = {};
