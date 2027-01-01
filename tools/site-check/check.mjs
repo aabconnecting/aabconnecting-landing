@@ -88,6 +88,7 @@ for (const p of pages) {
   $('img').each((_, e) => {
     const s = $(e).attr('src') || '';
     if ($(e).attr('alt') === undefined) add('warn', url, `alt 없는 이미지 ${s.slice(0, 80)}`);
+    else if ($('html').attr('lang') === 'en' && /[가-힣]/.test($(e).attr('alt')) && !/[A-Za-z]/.test($(e).attr('alt'))) add('warn', url, `영문 페이지인데 사진 설명이 한글입니다 "${$(e).attr('alt')}"`);
     if (/^(https?:|data:|\/\/)/.test(s)) return;
     const f = new URL(s, SITE + url).pathname.slice(1);
     if (!files.includes(f)) add('error', url, `없는 이미지 ${s}`);
@@ -141,6 +142,7 @@ for (const p of pages) {
     if (!n || typeof n !== 'object') return;
     if (Array.isArray(n)) return n.forEach(x => visit(x, false));
     if (n['@type'] === 'Person' && PERSON_NAMES.includes(n.name)) {
+      p.hasPerson = true;
       if (n['@id'] !== PERSON_ID) add('warn', url, `Person "${n.name}"에 공통 @id가 없습니다`);
       if (n.sameAs) (p.sameAs ??= []).push(n.sameAs);
     }
@@ -161,7 +163,12 @@ for (const p of pages) {
 for (const p of pages) if (!p.noindex && p.canonical && p.canonical !== SITE + p.url) {
   const t = byUrl.get(p.canonical.startsWith(SITE) ? p.canonical.slice(SITE.length) || '/' : '');
   if (!t || t.canonical !== p.canonical) add('error', p.url, `canonical이 대표 페이지를 가리키지 않습니다 ${p.canonical}`);
+  else {
+    const c = x => x.$('body').clone().find('script,style').remove().end().text().replace(/\s+/g, '');
+    if (c(p) !== c(t)) add('warn', p.url, `같은 페이지인데 화면 글이 ${t.url}와 다릅니다`);
+  }
 }
+for (const p of pages) if (p.hasPerson && !p.sameAs) add('warn', p.url, '대표 인물 정보에 외부 프로필 연결(sameAs)이 없습니다');
 const core = (byUrl.get('/en/')?.sameAs?.[0] || []).filter(u => !u.startsWith(SITE));
 for (const p of pages) for (const s of p.sameAs || []) for (const u of core) if (!s.includes(u)) add('warn', p.url, `sameAs에 프로필 빠짐 ${u}`);
 for (const p of pages.filter(p => p.indexable)) for (const [lang, href] of Object.entries(p.alts || {})) {
