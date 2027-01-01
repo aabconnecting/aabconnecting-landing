@@ -13,6 +13,7 @@ aabconnecting.com 홈페이지. GitHub Pages가 main 브랜치를 Jekyll로 빌�
 | `assets/blog/` | 인사이트 글 사진 |
 | `assets/home/` | 국문·영문 홈이 같이 쓰는 로고와 현장 사진. 홈 코드 안에 사진을 글자(Base64)로 넣지 않고 여기에 파일로 둡니다. |
 | `tools/site-check/` | SEO·GEO 기술 점검 도구. 홈페이지에는 올라가지 않습니다. `cd tools/site-check && npm install && npm run check`로 돌리며, 파일은 고치지 않고 결과만 보여 줍니다. 사이트맵 수정일까지 보려면 전체 기록으로 복제해야 합니다. |
+| `tools/site-check/live.mjs` | 실제 홈페이지를 열어 저장소와 글이 같은지, 화면이 깨지지 않았는지, 외부 프로필이 열리는지 보는 도구. GitHub Actions의 `live-check`가 매달 1일·15일 새벽과 홈페이지가 새로 올라갈 때마다 돌리고, 결과는 실행 기록에, 화면 사진은 첨부 파일(`shots`)에 남습니다. 기록만 하고 아무것도 고치지 않습니다. |
 | `netlify.toml` | Netlify에 자동으로 만들어지는 복사본 주소(interpret-aabconnecting.netlify.app)를 원래 홈페이지로 보냅니다. 홈페이지에는 올라가지 않습니다. |
 | `llms.txt` | AI용 사이트 안내 파일. 인사이트 글 목록은 자동으로 들어갑니다. 경력 연차나 서비스가 바뀌면 여기도 같이 고칩니다. |
 

@@ -30,6 +30,7 @@ const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const engine = new Liquid({ root: [path.join(ROOT, '_includes')], jekyllInclude: true, dynamicPartials: false, timezoneOffset: 0 });
 engine.registerFilter('absolute_url', u => /^https?:/.test(u) ? u : SITE + u);
 engine.registerFilter('jsonify', v => JSON.stringify(v ?? null));
+engine.registerFilter('divided_by', (a, b) => Number.isInteger(+a) && Number.isInteger(+b) ? Math.floor(a / b) : a / b); // Jekyll처럼 정수끼리는 정수로
 engine.registerFilter('number_of_words', s => (String(s).match(/\S+/g) || []).length);
 const posts = files.filter(f => /^_posts\/\d{4}-\d\d-\d\d-.+\.md$/.test(f)).sort().reverse().map(f => {
   const m = matter(read(f)); const b = path.basename(f, '.md');
@@ -74,6 +75,9 @@ for (const p of pages) {
 }
 const byUrl = new Map(pages.map(p => [p.url, p]));
 const exists = u => byUrl.has(u) || files.includes(decodeURIComponent(u).replace(/^\//, '')) || ['/sitemap.xml', '/robots.txt', '/llms.txt', '/admin/'].includes(u);
+
+// 실제 홈페이지와 비교하는 live.mjs가 쓰는 파일. DUMP=파일이름 으로 돌리면 저장소 기준 내용을 남깁니다.
+if (process.env.DUMP) fs.writeFileSync(process.env.DUMP, JSON.stringify({ pages: pages.map(p => ({ url: p.url, html: p.html })), files: { '/sitemap.xml': sitemap, '/llms.txt': llms, '/robots.txt': read('robots.txt') } }));
 
 // ---------- 페이지별 점검 ----------
 const titles = new Map(), descs = new Map();
