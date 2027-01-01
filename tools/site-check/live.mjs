@@ -75,8 +75,10 @@ for (const [w, h] of [[1280, 800], [390, 844]]) for (const p of repo.pages) {
 }
 
 // LinkedIn, ProZ, interpreters.travel, 숨고는 자동 접속을 막고 있어 넣지 않습니다. 정기 점검에서 따로 보거나 대표가 눌러 확인합니다.
-line('== 외부 프로필');
-for (const [name, u] of [
+// 너무 자주 열면 접속이 제한되므로 EXTERNAL=1일 때(예약 실행, 직접 실행)만 엽니다.
+const external = process.env.EXTERNAL === '1';
+line(external ? '== 외부 프로필' : '== 외부 프로필은 예약 실행에서만 봅니다');
+for (const [name, u] of !external ? [] : [
   ['Lingohaus', 'https://lingohaus.com/en/all-interpreters/277959-ID277959-English-Korean-Seoul-South-Korea'],
   ['크몽', 'https://kmong.com/gig/140985'],
 ]) {

@@ -34,6 +34,8 @@ jobs:
         run: DUMP=dump.json node check.mjs || true
       - name: 실제 홈페이지 확인
         working-directory: tools/site-check
+        env:
+          EXTERNAL: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '1' || '' }}
         run: DUMP=dump.json SHOTS=shots node live.mjs
       - uses: actions/upload-artifact@v4
         if: always()
