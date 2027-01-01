@@ -1,0 +1,8 @@
+# 홈페이지는 GitHub Pages에서 나갑니다. Netlify에 자동으로 만들어지는 복사본
+# (interpret-aabconnecting.netlify.app)으로 들어온 사람을 원래 홈페이지로 보냅니다.
+# Netlify 프로젝트를 지우면 이 파일도 지워도 됩니다.
+[[redirects]]
+  from = "https://interpret-aabconnecting.netlify.app/*"
+  to = "https://aabconnecting.com/:splat"
+  status = 301
+  force = true
