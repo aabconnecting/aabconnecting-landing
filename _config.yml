@@ -23,4 +23,3 @@ exclude:
   - README.md
   - CLAUDE.md
   - tools
-  - netlify.toml

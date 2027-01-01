@@ -44,7 +44,7 @@ const missing = await get(fresh(SITE + '/no-such-page-check/'));
 if (missing.status !== 404) bad.push(`없는 주소인데 ${missing.status}로 답합니다`);
 
 line('== 주소 연결');
-for (const u of ['http://aabconnecting.com/', 'https://www.aabconnecting.com/', 'https://interpret-aabconnecting.netlify.app/']) {
+for (const u of ['http://aabconnecting.com/', 'https://www.aabconnecting.com/']) {
   const r = await get(u), h = new URL(u).hostname;
   const cname = await dns.resolveCname(h).catch(() => []), ip = await dns.resolve4(h).catch(() => []);
   line(`  ${u} 접속 ${r.status || r.error} ${r.headers.get('location') ? '→ ' + r.headers.get('location') : ''} [DNS ${cname.join(',') || ip.join(',') || '없음'}]`);
