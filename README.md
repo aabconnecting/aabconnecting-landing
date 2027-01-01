@@ -11,6 +11,7 @@ aabconnecting.com 홈페이지. GitHub Pages가 main 브랜치를 Jekyll로 빌�
 | `en/review/` | 고객에게 보내는 후기 작성 페이지. 문의 폼과 같은 Formspree로 전송됩니다. |
 | `admin/` | 글·후기 관리 페이지. GitHub 열쇠를 넣은 브라우저에서만 올릴 수 있습니다. |
 | `assets/blog/` | 인사이트 글 사진 |
+| `llms.txt` | AI용 사이트 안내 파일. 인사이트 글 목록은 자동으로 들어갑니다. 경력 연차나 서비스가 바뀌면 여기도 같이 고칩니다. |
 
 인사이트 글 머리말: `title`, `description`, `topic`, `image`(선택), `updated`(선택).
 후기 머리말: `date`, `rating`, `name`, `role`, `service`, `text`.

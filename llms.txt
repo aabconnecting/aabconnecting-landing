@@ -1,0 +1,29 @@
+---
+layout: null
+---
+# All About Connecting (Connecting Interpretation)
+
+> Korean-English interpretation, English MC and Korea market entry support for overseas companies, by Minsun Cho (조민선). In her 10th year, with 2,000+ projects in 40+ industries. On-site in Seoul and anywhere else in Korea, and online worldwide.
+
+The English and Korean sites offer different services. Overseas companies should use the English pages.
+
+## Services for overseas companies
+
+- [Korean-English interpreter in Seoul](https://aabconnecting.com/en/korean-english-interpreter-seoul/): Consecutive, simultaneous and whispered interpreting for business meetings, negotiations, executive visits and investor calls, with recent work by industry and an FAQ
+- [Korea market entry and B2B partnerships](https://aabconnecting.com/en/): Interpretation and English MC, market entry consulting, B2B business development, and introductions in Korea
+{% if site.posts.size > 0 %}
+## Insights
+
+- [All articles](https://aabconnecting.com/en/insights/): Notes on interpretation, investor meetings and working with Korean companies
+{% for p in site.posts %}- [{{ p.title }}]({{ p.url | absolute_url }}): {{ p.description }}
+{% endfor %}{% endif %}
+## Korean site
+
+- [커넥팅 통역 (국문)](https://aabconnecting.com/): 국내 기업 대상 한영 동시·순차 통역, 영문 PT 대행, 영어 발표 컨설팅, 한영 MC
+- [K-뷰티 라이브 영어 쇼호스트](https://aabconnecting.com/k-beauty-live-host/): K-뷰티 브랜드의 해외 라이브 커머스 영어 진행
+
+## Contact and profiles
+
+- [Contact form](https://aabconnecting.com/en/#contact): or email minsuncho@aabconnecting.com
+- [LinkedIn](https://www.linkedin.com/in/minsuncho-aabconnecting/)
+- [ProZ](https://www.proz.com/interpreter/4846654)
