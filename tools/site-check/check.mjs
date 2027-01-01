@@ -16,7 +16,7 @@ const PERSON_ID = SITE + '/en/#minsun-cho';
 const PERSON_NAMES = ['조민선', 'Minsun Cho'];
 // 지금 경력 표기는 "10년차 / 10th year". 연차가 바뀌면 이 목록도 같이 고칩니다.
 const STALE = [/nearly (10|ten) years/i, /almost (10|ten) years/i, /\b9\+? years/i, /9년차/, /9년 차/];
-const WORDING = [[/이중언어 MC/, '"이중언어 MC" 대신 "한영 MC" 또는 "영어 MC"']];
+const WORDING = [[/이중언어 MC|한·영 MC|한영MC/, 'MC 표기는 "한영 MC" 또는 "영어 MC"로 씁니다']];
 
 const found = { error: [], warn: [] };
 const add = (lv, where, msg) => found[lv].push(`${where}: ${msg}`);
